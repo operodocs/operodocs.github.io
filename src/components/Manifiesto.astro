@@ -1,0 +1,10 @@
+---
+const texto = "Papeles perdidos. Excel por todos lados. Clientes que no te encuentran en Google. Lo ordenamos, lo digitalizamos y lo ponemos a trabajar para tu negocio.";
+---
+<section class="relative h-[220vh] bg-tinta" data-manifiesto>
+  <div class="sticky top-0 flex h-[100svh] items-center">
+    <p class="mx-auto max-w-5xl px-6 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+      {texto.split(" ").map((p) => <span class="palabra">{p} </span>)}
+    </p>
+  </div>
+</section>

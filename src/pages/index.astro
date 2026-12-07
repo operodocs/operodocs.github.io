@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import Encabezado from "../components/Encabezado.astro";
+import Portada from "../components/Portada.astro";
+import Manifiesto from "../components/Manifiesto.astro";
+import BandaFoto from "../components/BandaFoto.astro";
+import Servicios from "../components/Servicios.astro";
+import Trabajo from "../components/Trabajo.astro";
+import Proceso from "../components/Proceso.astro";
+import Precios from "../components/Precios.astro";
+import Contacto from "../components/Contacto.astro";
+---
+<Base>
+  <Encabezado />
+  <main id="contenido">
+    <Portada />
+    <Manifiesto />
+    <BandaFoto img="/img/papeles.jpg" alt="Pila de papeles de oficina" titulo="Del cajón a la nube." subtitulo="Tu información ordenada, segura y a un clic, desde la computadora o el celular." />
+    <Servicios />
+    <Trabajo />
+    <Proceso />
+    <BandaFoto img="/img/mercado.jpg" alt="Mercado de Mazatlán con frutas y verduras" titulo="Hecho para los negocios de aquí." subtitulo="Pymes de Guadalajara, Zapopan, Tlaquepaque y Mazatlán. Trato directo y en persona." />
+    <Precios />
+  </main>
+  <Contacto />
+</Base>

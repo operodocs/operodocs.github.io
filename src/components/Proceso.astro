@@ -1,0 +1,21 @@
+---
+import { pasos } from "../data/contenido.js";
+---
+<section id="proceso" class="bg-white px-5 py-24 sm:py-32">
+  <div class="mx-auto max-w-6xl">
+    <p class="etiqueta" data-revelar>Cómo trabajamos</p>
+    <h2 class="titular mt-4 max-w-3xl text-4xl sm:text-6xl" data-revelar>Simple, claro y contigo en cada paso.</h2>
+    <ol class="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-8" data-proceso>
+      <div class="absolute left-0 right-0 top-5 hidden h-px bg-linea md:block" aria-hidden="true">
+        <div class="h-full origin-left scale-x-0 bg-tinta" data-proceso-linea></div>
+      </div>
+      {pasos.map((p, i) => (
+        <li class="relative" data-revelar>
+          <span class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-tinta text-sm font-semibold text-white">{i + 1}</span>
+          <h3 class="mt-6 text-xl font-semibold tracking-tight">{p.titulo}</h3>
+          <p class="mt-2 leading-relaxed text-grafito">{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

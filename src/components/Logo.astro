@@ -1,0 +1,11 @@
+---
+// Monograma OD oficial (plano). fondo/letras = colores de la variante.
+const { tam = 40, fondo = "#3A3A3C", letras = "#E3E3E5", radio = 96, clase = "", dibujar = false } = Astro.props;
+---
+<svg class={clase} width={tam} height={tam} viewBox="0 0 512 512" role="img" aria-label="Opero Docs">
+  <rect width="512" height="512" rx={radio} fill={fondo} />
+  <g transform="translate(13 0)" fill="none" stroke={letras} stroke-width="24" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="180" cy="256" r="72" pathLength="1" data-trazo={dibujar ? "" : undefined} />
+    <path d="M290,184 H300 A72,72 0 0 1 300,328 H290 Z" pathLength="1" data-trazo={dibujar ? "" : undefined} />
+  </g>
+</svg>

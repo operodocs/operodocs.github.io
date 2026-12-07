@@ -1,0 +1,30 @@
+---
+import "../styles/global.css";
+const { titulo = "Opero Docs · Tu empresa, en orden. Y en digital.",
+  descripcion = "Sitios web, procesos y documentos digitales para pymes en Guadalajara y Mazatlán." } = Astro.props;
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline>
+      // Animaciones solo si el usuario no pidió "reducir movimiento".
+      document.documentElement.classList.add(
+        matchMedia("(prefers-reduced-motion: reduce)").matches ? "sin-movimiento" : "js-anim");
+    </script>
+    <noscript><style>.js-anim [data-revelar]{opacity:1!important;transform:none!important}.js-anim .linea-titular>span{transform:none!important}.palabra{opacity:1!important}</style></noscript>
+  </head>
+  <body class="font-sans">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 boton boton-oscuro">Saltar al contenido</a>
+    <slot />
+    <script>import "../scripts/animaciones.js";</script>
+  </body>
+</html>

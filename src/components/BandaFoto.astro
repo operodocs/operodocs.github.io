@@ -1,0 +1,13 @@
+---
+// Foto a pantalla completa con parallax. Sin degradados: velo plano.
+const { img, alt, titulo, subtitulo = "", id } = Astro.props;
+---
+<section id={id} class="relative h-[85svh] overflow-hidden bg-tinta" aria-label={titulo}>
+  <img src={img} alt={alt} loading="lazy" data-parallax
+    class="absolute inset-x-0 -top-[15%] h-[130%] w-full object-cover" />
+  <div class="absolute inset-0 bg-black/45"></div>
+  <div class="relative flex h-full flex-col items-center justify-center px-6 text-center text-white">
+    <h2 class="titular text-5xl sm:text-7xl" data-revelar>{titulo}</h2>
+    {subtitulo && <p class="mt-5 max-w-xl text-lg text-white/85" data-revelar>{subtitulo}</p>}
+  </div>
+</section>

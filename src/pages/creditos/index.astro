@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+const fotos = [
+  ["Pila de papeles", "rawpixel.com, CC0", "https://www.rawpixel.com/image/6020132/photo-image-paper-public-domain-business"],
+  ["Gráficas y laptop", "rawpixel.com, CC0", "https://www.rawpixel.com/image/5966857/charts-paper-laptop-desk-wood"],
+  ["Laptop y notas", "rawpixel.com, CC0", "https://www.rawpixel.com/image/5968776/laptop-desk"],
+  ["Mercado de Mazatlán", "Wikimedia Commons, dominio público (CC0)", "https://commons.wikimedia.org/"],
+];
+---
+<Base titulo="Créditos de fotos · Opero Docs">
+  <main class="mx-auto max-w-3xl px-5 py-24">
+    <a href="/" class="text-sm text-gris">← Volver</a>
+    <h1 class="titular mt-6 text-4xl">Créditos de fotos</h1>
+    <p class="mt-4 text-grafito">Fotos de dominio público o con licencia CC0. Las capturas del portafolio son sitios de ejemplo hechos por Opero Docs.</p>
+    <ul class="mt-10 divide-y divide-linea">
+      {fotos.map(([t, l, u]) => <li class="py-4"><b class="font-semibold">{t}</b> · {l} · <a class="underline" href={u}>fuente</a></li>)}
+    </ul>
+  </main>
+</Base>

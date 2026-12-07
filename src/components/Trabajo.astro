@@ -1,0 +1,31 @@
+---
+import { trabajos, portafolioUrl } from "../data/contenido.js";
+---
+<section id="trabajo" class="relative bg-niebla lg:h-[300vh]" data-galeria>
+  <div class="overflow-hidden py-24 lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-0 lg:pt-14">
+    <div class="mx-auto w-full max-w-6xl px-5">
+      <p class="etiqueta" data-revelar>Trabajo</p>
+      <div class="mt-4 flex flex-wrap items-end justify-between gap-6">
+        <h2 class="titular max-w-2xl text-4xl sm:text-6xl" data-revelar>Páginas que se ven caras. En cualquier pantalla.</h2>
+        <a href={portafolioUrl} class="boton boton-oscuro" target="_blank" rel="noopener">Ver portafolio completo ↗</a>
+      </div>
+    </div>
+    <div class="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 lg:snap-none lg:overflow-visible lg:px-[max(1.25rem,calc((100vw-72rem)/2+1.25rem))]" data-galeria-pista>
+      {trabajos.map((t) => (
+        <figure class="relative w-[85vw] shrink-0 snap-center sm:w-[34rem] lg:w-[40rem]">
+          <div class="overflow-hidden rounded-2xl border border-linea bg-white">
+            <div class="flex h-8 items-center gap-1.5 border-b border-linea px-4" aria-hidden="true">
+              <span class="h-2.5 w-2.5 rounded-full bg-linea"></span><span class="h-2.5 w-2.5 rounded-full bg-linea"></span><span class="h-2.5 w-2.5 rounded-full bg-linea"></span>
+            </div>
+            <img src={`/img/portafolio/${t.slug}-desk.jpg`} alt={`Página de ejemplo: ${t.nombre}`} loading="lazy" class="aspect-[16/10] w-full object-cover object-top" />
+          </div>
+          <div class="absolute -bottom-6 right-4 w-[22%] overflow-hidden rounded-[1.1rem] border-[5px] border-tinta bg-tinta">
+            <img src={`/img/portafolio/${t.slug}-movil.jpg`} alt="" loading="lazy" class="aspect-[9/19.5] w-full rounded-[.7rem] object-cover object-top" />
+          </div>
+          <figcaption class="mt-5 text-sm"><b class="font-semibold">{t.nombre}</b> <span class="text-gris">· {t.lugar}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="mx-auto mt-8 w-full max-w-6xl px-5 text-xs text-gris">Negocios ficticios creados para mostrar nuestro trabajo.</p>
+  </div>
+</section>

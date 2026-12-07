@@ -1,0 +1,21 @@
+---
+import Logo from "./Logo.astro";
+---
+<section id="portada" class="relative flex min-h-[100svh] flex-col items-center justify-center px-5 pt-24 pb-16 text-center">
+  <div data-portada-logo class="mb-10">
+    <Logo tam={132} radio={116} dibujar clase="drop-shadow-none" />
+  </div>
+  <p class="etiqueta mb-5" data-revelar>Soluciones digitales para pymes</p>
+  <h1 class="titular text-[13vw] sm:text-7xl lg:text-8xl">
+    <span class="linea-titular"><span>Tu empresa, en orden.</span></span>
+    <span class="linea-titular text-gris"><span>Y en digital.</span></span>
+  </h1>
+  <p class="mt-7 max-w-xl text-lg text-grafito sm:text-xl" data-revelar>
+    Sitios web que se ven caros, procesos sin papel y documentos que siempre encuentras. Hechos a tu medida, con trato cercano.
+  </p>
+  <div class="mt-9 flex flex-wrap justify-center gap-3" data-revelar>
+    <a href="#contacto" class="boton boton-oscuro">Platiquemos 20 minutos</a>
+    <a href="#trabajo" class="boton boton-claro">Ver trabajos</a>
+  </div>
+  <div class="absolute bottom-6 text-xs text-gris" aria-hidden="true" data-pista>Desliza ↓</div>
+</section>
