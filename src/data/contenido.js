@@ -1,6 +1,8 @@
 // Todo el texto editable del sitio vive aquí.
 export const contacto = {
   correo: "operodocs@gmail.com",
+  // Enlace al Perfil de Negocio de Google. Si está vacío, el botón no aparece.
+  google: "https://share.google/KNdArV2Pgsc2guOEy",
   zonas: ["Guadalajara", "Zapopan", "Tlaquepaque", "Tonalá", "Mazatlán"],
 };
 
