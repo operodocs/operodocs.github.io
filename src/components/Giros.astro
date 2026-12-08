@@ -1,0 +1,29 @@
+---
+// Para tu giro: necesidades por tipo de negocio, con su sitio de ejemplo.
+const giros = [
+  ["Restaurantes y mariscos", "mariscos-premium", ["Menú siempre actualizado", "Reservas por WhatsApp o correo", "Fotos que abren el apetito"]],
+  ["Consultorios y clínicas", "consultorio-dental", ["Citas en línea", "Servicios y precios claros", "Confianza desde la primera visita"]],
+  ["Despachos y profesionistas", "despacho-contable", ["Servicios bien explicados", "Documentos y procesos en orden", "Imagen seria y moderna"]],
+  ["Talleres mecánicos", "taller-mecanico", ["Servicios y garantías", "Ubicación fácil en Google Maps", "Órdenes de trabajo digitales"]],
+  ["Ferreterías y comercios", "ferreteria-zapopan", ["Catálogo de productos", "Inventario ordenado", "Pedidos por mensaje"]],
+  ["Barberías y belleza", "barberia", ["Agenda de citas", "Galería de trabajos", "Precios y horarios a la vista"]],
+];
+---
+<section id="giros" class="bg-niebla px-5 py-24 sm:py-32">
+  <div class="mx-auto max-w-6xl">
+    <p class="etiqueta" data-revelar>Para tu giro</p>
+    <h2 class="titular mt-4 max-w-3xl text-4xl sm:text-6xl" data-revelar>Sabemos lo que necesita tu tipo de negocio.</h2>
+    <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {giros.map(([t, slug, puntos]) => (
+        <a href={`/ejemplos/${slug}/`} target="_blank" rel="noopener" class="group overflow-hidden rounded-3xl bg-white transition-transform hover:-translate-y-1" data-revelar>
+          <img src={`/img/portafolio/${slug}-desk.jpg`} alt="" loading="lazy" class="aspect-[16/9] w-full object-cover object-top" />
+          <div class="p-6">
+            <h3 class="text-xl font-semibold tracking-tight">{t}</h3>
+            <ul class="mt-3 space-y-1 text-grafito">{puntos.map((p) => <li>· {p}</li>)}</ul>
+            <span class="mt-5 inline-block text-sm font-semibold underline decoration-linea underline-offset-4 group-hover:decoration-tinta">Ver sitio de ejemplo ↗</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

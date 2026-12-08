@@ -1,0 +1,107 @@
+---
+import Base from "../../layouts/Base.astro";
+import Encabezado from "../../components/Encabezado.astro";
+import Contacto from "../../components/Contacto.astro";
+import Preguntas from "../../components/Preguntas.astro";
+import { detalle } from "../../data/servicios.js";
+
+export function getStaticPaths() {
+  return detalle.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const otros = detalle.filter((x) => x.slug !== s.slug);
+---
+<Base titulo={`${s.titulo} · Opero Docs`} descripcion={`${s.gancho} ${s.precio}.`}>
+  <Encabezado />
+  <main id="contenido">
+    <section class="px-5 pt-32 pb-16 sm:pt-40">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+        <div>
+          <a href="/#servicios" class="text-sm text-gris hover:text-tinta">← Todos los servicios</a>
+          <h1 class="titular mt-6 text-5xl sm:text-7xl">
+            <span class="linea-titular"><span>{s.titulo}</span></span>
+          </h1>
+          <p class="mt-6 text-xl text-grafito sm:text-2xl" data-revelar>{s.gancho}</p>
+          <div class="mt-8 flex flex-wrap items-center gap-4" data-revelar>
+            <a href="#contacto" class="boton boton-oscuro">Quiero cotizar</a>
+            <span class="text-lg font-semibold">{s.precio}</span>
+          </div>
+        </div>
+        <img src={s.img} alt="" class="aspect-[4/3] w-full rounded-[2rem] object-cover object-top" data-revelar />
+      </div>
+    </section>
+
+    <section class="bg-tinta px-5 py-20 text-white sm:py-28">
+      <div class="mx-auto max-w-4xl">
+        <p class="etiqueta !text-titanio-claro" data-revelar>El problema</p>
+        <p class="mt-5 text-2xl font-semibold leading-snug tracking-tight sm:text-4xl" data-revelar>{s.problema}</p>
+      </div>
+    </section>
+
+    <section class="px-5 py-20 sm:py-28">
+      <div class="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1.3fr_1fr]">
+        <div>
+          <p class="etiqueta" data-revelar>Qué incluye</p>
+          <ul class="mt-6 divide-y divide-linea border-y border-linea">
+            {s.incluye.map((x) => <li class="flex gap-4 py-4 text-lg" data-revelar><span class="text-titanio" aria-hidden="true">✓</span>{x}</li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="etiqueta" data-revelar>Ideal para</p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {s.paraQuien.map((x) => <li class="rounded-full bg-niebla px-4 py-2 text-grafito" data-revelar>{x}</li>)}
+          </ul>
+          <div class="mt-10 rounded-3xl bg-niebla p-7" data-revelar>
+            <p class="text-sm text-gris">Precio</p>
+            <p class="mt-1 text-3xl font-bold tracking-tight">{s.precio}</p>
+            <p class="mt-3 text-grafito">{s.precioNota}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-niebla px-5 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl">
+        <p class="etiqueta" data-revelar>Cómo lo hacemos</p>
+        <ol class="mt-10 grid gap-5 md:grid-cols-4">
+          {s.proceso.map(([t, d, cuando], i) => (
+            <li class="rounded-3xl bg-white p-7" data-revelar>
+              <span class="flex h-9 w-9 items-center justify-center rounded-full bg-tinta text-sm font-semibold text-white">{i + 1}</span>
+              <h3 class="mt-5 text-lg font-semibold">{t}</h3>
+              <p class="mt-2 text-grafito">{d}</p>
+              <p class="mt-4 text-sm font-semibold text-titanio">{cuando}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="px-5 py-20 sm:py-28">
+      <div class="mx-auto max-w-4xl">
+        <p class="etiqueta" data-revelar>Lo que no hacemos</p>
+        <h2 class="titular mt-4 text-3xl sm:text-5xl" data-revelar>Cosas que otros sí hacen. Nosotros no.</h2>
+        <ul class="mt-10 space-y-4">
+          {s.noHacemos.map((x) => <li class="flex gap-4 rounded-2xl border border-linea p-5 text-lg" data-revelar><span class="font-bold text-gris" aria-hidden="true">✕</span>{x}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <Preguntas lista={s.faq} titulo={`Dudas sobre ${s.titulo.toLowerCase().startsWith("migración") ? "la migración" : s.titulo.toLowerCase()}`} />
+
+    <section class="px-5 pb-20">
+      <div class="mx-auto max-w-6xl">
+        <p class="etiqueta">Otros servicios</p>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          {otros.map((o) => (
+            <a href={`/servicios/${o.slug}/`} class="group rounded-3xl border border-linea p-6 transition-colors hover:bg-niebla">
+              <h3 class="text-lg font-semibold">{o.titulo}</h3>
+              <p class="mt-2 text-grafito">{o.gancho}</p>
+              <span class="mt-4 inline-block text-sm font-semibold">Ver servicio →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Contacto />
+</Base>

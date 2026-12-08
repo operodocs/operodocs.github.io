@@ -1,5 +1,6 @@
 ---
 import { servicios } from "../data/contenido.js";
+import { detalle } from "../data/servicios.js";
 ---
 <section id="servicios" class="bg-white px-5 py-24 sm:py-32">
   <div class="mx-auto max-w-6xl">
@@ -17,6 +18,7 @@ import { servicios } from "../data/contenido.js";
             <ul class="mt-6 flex flex-wrap gap-2">
               {s.puntos.map((p) => <li class="rounded-full bg-niebla px-4 py-1.5 text-sm text-grafito">{p}</li>)}
             </ul>
+            <a href={`/servicios/${detalle[i].slug}/`} class="mt-8 self-start font-semibold text-tinta underline decoration-linea underline-offset-8 hover:decoration-tinta">Conocer el servicio completo →</a>
           </article>
         ))}
       </div>

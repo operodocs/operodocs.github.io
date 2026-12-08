@@ -22,7 +22,7 @@ import { trabajos, portafolioUrl } from "../data/contenido.js";
           <div class="absolute -bottom-6 right-4 w-[22%] overflow-hidden rounded-[1.1rem] border-[5px] border-tinta bg-tinta">
             <img src={`/img/portafolio/${t.slug}-movil.jpg`} alt="" loading="lazy" class="aspect-[9/19.5] w-full rounded-[.7rem] object-cover object-top" />
           </div>
-          <figcaption class="mt-5 text-sm"><b class="font-semibold">{t.nombre}</b> <span class="text-gris">· {t.lugar}</span></figcaption>
+          <figcaption class="mt-5 text-sm"><b class="font-semibold">{t.nombre}</b> <span class="text-gris">· {t.lugar}</span> · <a href={`/ejemplos/${t.slug}/`} target="_blank" rel="noopener" class="font-semibold underline decoration-linea underline-offset-4 hover:decoration-tinta">Abrir sitio ↗</a></figcaption>
         </figure>
       ))}
     </div>

@@ -1,5 +1,5 @@
 ---
-import { paquetes, planes } from "../data/contenido.js";
+import { paquetes, planes, comparativa } from "../data/contenido.js";
 ---
 <section id="precios" class="bg-niebla px-5 py-24 sm:py-32">
   <div class="mx-auto max-w-6xl">
@@ -21,6 +21,30 @@ import { paquetes, planes } from "../data/contenido.js";
           <a href="#contacto" class:list={["boton mt-10 justify-center", p.destacado ? "bg-white text-tinta" : "boton-oscuro"]}>Lo quiero</a>
         </article>
       ))}
+    </div>
+
+    <h3 class="mt-24 text-2xl font-semibold tracking-tight sm:text-3xl" data-revelar>Compara los paquetes.</h3>
+    <div class="mt-8 overflow-x-auto rounded-3xl bg-white" data-revelar>
+      <table class="w-full min-w-[34rem] text-left text-sm sm:text-base">
+        <thead>
+          <tr class="border-b border-linea">
+            <th class="p-4 font-medium text-gris sm:p-5"><span class="sr-only">Característica</span></th>
+            {paquetes.map((p) => <th class:list={["p-4 text-center font-semibold sm:p-5", p.destacado && "bg-tinta text-white"]}>{p.nombre}<br /><span class:list={["font-normal", p.destacado ? "text-white/70" : "text-gris"]}>{p.precio}</span></th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {comparativa.map(([f, ...v]) => (
+            <tr class="border-b border-linea last:border-0">
+              <th scope="row" class="p-4 font-normal text-grafito sm:p-5">{f}</th>
+              {v.map((x, i) => (
+                <td class:list={["p-4 text-center sm:p-5", paquetes[i].destacado && "bg-tinta/[.04]"]}>
+                  {x === true ? <span aria-label="Incluido">✓</span> : x === false ? <span class="text-linea" aria-label="No incluido">—</span> : <span class="whitespace-nowrap font-semibold">{x}</span>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
 
     <h3 class="mt-24 text-2xl font-semibold tracking-tight sm:text-3xl" data-revelar>Y después, tu página siempre al día.</h3>

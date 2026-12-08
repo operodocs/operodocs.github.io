@@ -1,0 +1,62 @@
+---
+// Por qué Opero Docs: comparación honesta, solo con datos comprobables.
+const filas = [
+  ["Sitio web de una página", "$2,590, precio publicado", "$5,000 o más, o \"cotiza con nosotros\""],
+  ["Qué resuelven", "Tu sitio web y también tus documentos, procesos y sistemas", "Solo la página web, o solo automatización"],
+  ["Cómo te atienden", "En persona en Guadalajara y Mazatlán", "Casi siempre a distancia, por chat"],
+  ["Tu dominio", "A tu nombre desde el día uno", "A veces queda a nombre de la agencia"],
+  ["Antes de contratar", "6 sitios de ejemplo que puedes abrir y probar", "Capturas de pantalla"],
+  ["Cómo pagas", "50% al empezar y 50% al entregar", "Varía"],
+];
+const dudas = [
+  ["¿Por qué cobran menos?", "Usamos herramientas modernas que no pagan licencias y nuestro negocio está en el acompañamiento mensual, no en cobrarte de más al inicio."],
+  ["¿Son una empresa nueva?", "Sí, y no lo escondemos. Por eso el precio es cerrado, ves avances todo el tiempo y la segunda mitad se paga hasta la entrega."],
+  ["¿Por qué no solo una página web?", "Porque una página bonita no sirve si por dentro el negocio es un caos. Ordenamos las dos cosas, y eso casi nadie lo ofrece junto."],
+];
+const compromisos = [
+  ["Precio cerrado", "Por escrito, antes de empezar. Lo que dice la propuesta es lo que pagas."],
+  ["Todo es tuyo", "Dominio, archivos e información a tu nombre. Si un día te vas, te lo entregamos."],
+  ["Sin letras chiquitas", "Sin cobros ocultos ni contratos eternos. Los planes mensuales se explican desde el inicio."],
+  ["Una sola persona", "Hablas siempre con quien hace tu proyecto, no con un call center."],
+];
+---
+<section id="por-que" class="bg-white px-5 py-24 sm:py-32">
+  <div class="mx-auto max-w-6xl">
+    <p class="etiqueta" data-revelar>Por qué Opero Docs</p>
+    <h2 class="titular mt-4 max-w-4xl text-4xl sm:text-6xl" data-revelar>Más completo, más cercano y por mucho menos.</h2>
+    <p class="mt-6 max-w-2xl text-lg text-grafito" data-revelar>Nos hicimos las mismas preguntas que tú te vas a hacer. Estas son las respuestas, con datos que puedes comprobar.</p>
+
+    <div class="mt-14 overflow-hidden rounded-3xl border border-linea" data-revelar>
+      <div class="hidden grid-cols-[1fr_1.3fr_1.3fr] bg-niebla text-sm font-semibold md:grid">
+        <span class="p-5"></span><span class="bg-tinta p-5 text-white">Opero Docs</span><span class="p-5 text-gris">Lo común en el mercado</span>
+      </div>
+      {filas.map(([q, od, otros]) => (
+        <div class="grid border-t border-linea first:border-t-0 md:grid-cols-[1fr_1.3fr_1.3fr] md:first:border-t">
+          <span class="px-5 pt-5 font-semibold md:p-5">{q}</span>
+          <span class="px-5 pt-2 md:bg-tinta/[.03] md:p-5"><b class="mr-2 text-titanio md:hidden">Opero Docs:</b><span class="font-semibold text-tinta">✓ {od}</span></span>
+          <span class="px-5 pt-1 pb-5 text-gris md:p-5"><b class="mr-2 md:hidden">Otros:</b>{otros}</span>
+        </div>
+      ))}
+    </div>
+    <p class="mt-3 text-xs text-gris">"Lo común en el mercado" resume precios y prácticas publicados por agencias de la zona en 2026.</p>
+
+    <div class="mt-20 grid gap-5 md:grid-cols-3">
+      {dudas.map(([p, r]) => (
+        <article class="rounded-3xl bg-niebla p-7" data-revelar>
+          <h3 class="text-xl font-semibold tracking-tight">{p}</h3>
+          <p class="mt-3 leading-relaxed text-grafito">{r}</p>
+        </article>
+      ))}
+    </div>
+
+    <h3 class="titular mt-24 text-3xl sm:text-5xl" data-revelar>Nuestro compromiso contigo.</h3>
+    <div class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {compromisos.map(([t, d]) => (
+        <div class="border-t-2 border-tinta pt-5" data-revelar>
+          <h4 class="text-lg font-semibold">{t}</h4>
+          <p class="mt-2 text-grafito">{d}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,15 +1,15 @@
 ---
 import Logo from "./Logo.astro";
-const enlaces = [["Servicios", "#servicios"], ["Trabajo", "#trabajo"], ["Proceso", "#proceso"], ["Precios", "#precios"]];
+const enlaces = [["Servicios", "/#servicios"], ["Por qué nosotros", "/#por-que"], ["Trabajo", "/#trabajo"], ["Precios", "/#precios"], ["Preguntas", "/#preguntas"]];
 ---
 <header class="fixed inset-x-0 top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-black/5">
   <nav class="mx-auto flex h-14 max-w-6xl items-center justify-between px-5" aria-label="Principal">
-    <a href="#" class="flex items-center gap-2.5 font-semibold tracking-tight" aria-label="Opero Docs, inicio">
+    <a href="/" class="flex items-center gap-2.5 font-semibold tracking-tight" aria-label="Opero Docs, inicio">
       <Logo tam={28} radio={110} /> <span>Opero Docs</span>
     </a>
-    <ul class="hidden gap-8 text-sm text-grafito md:flex">
+    <ul class="hidden gap-7 text-sm text-grafito lg:flex">
       {enlaces.map(([t, h]) => <li><a href={h} class="hover:text-tinta">{t}</a></li>)}
     </ul>
-    <a href="#contacto" class="boton boton-oscuro !py-2 !px-4 text-sm">Platiquemos</a>
+    <a href="/#contacto" class="boton boton-oscuro !py-2 !px-4 text-sm">Platiquemos</a>
   </nav>
 </header>

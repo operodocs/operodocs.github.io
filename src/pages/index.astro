@@ -5,10 +5,14 @@ import Portada from "../components/Portada.astro";
 import Manifiesto from "../components/Manifiesto.astro";
 import BandaFoto from "../components/BandaFoto.astro";
 import Servicios from "../components/Servicios.astro";
+import PorQue from "../components/PorQue.astro";
 import Trabajo from "../components/Trabajo.astro";
+import Giros from "../components/Giros.astro";
 import Proceso from "../components/Proceso.astro";
 import Precios from "../components/Precios.astro";
+import Preguntas from "../components/Preguntas.astro";
 import Contacto from "../components/Contacto.astro";
+import { preguntasGenerales } from "../data/contenido.js";
 ---
 <Base>
   <Encabezado />
@@ -17,10 +21,13 @@ import Contacto from "../components/Contacto.astro";
     <Manifiesto />
     <BandaFoto img="/img/papeles.jpg" alt="Pila de papeles de oficina" titulo="Del cajón a la nube." subtitulo="Tu información ordenada, segura y a un clic, desde la computadora o el celular." />
     <Servicios />
+    <PorQue />
     <Trabajo />
+    <Giros />
     <Proceso />
     <BandaFoto img="/img/mercado.jpg" alt="Mercado de Mazatlán con frutas y verduras" titulo="Hecho para los negocios de aquí." subtitulo="Pymes de Guadalajara, Zapopan, Tlaquepaque y Mazatlán. Trato directo y en persona." />
     <Precios />
+    <Preguntas lista={preguntasGenerales} titulo="Lo que más nos preguntan." />
   </main>
   <Contacto />
 </Base>

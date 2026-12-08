@@ -15,9 +15,9 @@ if (conMovimiento) {
   const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
   const tick = (t) => { lenis.raf(t); requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
-  $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
-    const destino = a.getAttribute("href");
-    if (destino.length < 2) return;
+  $$('a[href^="#"], a[href^="/#"]').forEach((a) => a.addEventListener("click", (e) => {
+    const destino = a.getAttribute("href").replace(/^\//, "");
+    if (destino.length < 2 || !document.querySelector(destino)) return;
     e.preventDefault();
     lenis.scrollTo(destino, { offset: -56 });
   }));
@@ -71,6 +71,16 @@ if (conMovimiento) {
       { target: $("[data-proceso]"), offset: ["start 85%", "end 40%"] });
   }
 }
+
+// Formulario de contacto: arma un correo listo para enviar (sin servicios de pago).
+$$("[data-formulario]").forEach((f) => f.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const d = new FormData(f);
+  const cuerpo = `Hola, soy ${d.get("nombre")} de ${d.get("negocio")}.\n\nMe interesa: ${d.get("servicio")}.\n\n${d.get("mensaje") || ""}`;
+  const asunto = `Contacto desde la web: ${d.get("negocio")}`;
+  location.href = `mailto:${f.dataset.formulario}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+  f.querySelector("[data-formulario-aviso]").classList.remove("hidden");
+}));
 
 // Botón "Copiar correo".
 $$("[data-copiar]").forEach((b) => b.addEventListener("click", async () => {

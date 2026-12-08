@@ -29,12 +29,36 @@ export const trabajos = [
   { slug: "ferreteria-zapopan", nombre: "Ferretería", lugar: "Zapopan" },
   { slug: "taller-mecanico", nombre: "Taller mecánico", lugar: "Tlaquepaque" },
 ];
-export const portafolioUrl = "https://isaaclego257-sys.github.io/sitios-web-ejemplo/";
+export const portafolioUrl = "/ejemplos/";
+
+// Tabla comparativa de paquetes web (columnas: Básico, Negocio, Completo).
+export const comparativa = [
+  ["Secciones", "1 página", "3 a 5", "5 o más"],
+  ["Diseño a tu medida y adaptado a celular", true, true, true],
+  ["Dominio .com o .mx el primer año", true, true, true],
+  ["Candado de seguridad (SSL)", true, true, true],
+  ["Alta en Google Maps", true, true, true],
+  ["Botón de WhatsApp o correo", true, true, true],
+  ["Menú, servicios o galería", false, true, true],
+  ["Reservas, citas o catálogo en línea", false, false, true],
+  ["Entrega", "7 días hábiles", "10 días hábiles", "15 días hábiles"],
+];
+
+export const preguntasGenerales = [
+  ["¿Cuánto cuesta una página web con ustedes?", "Desde $2,590 MXN el paquete Básico, $4,590 el Negocio y $8,190 el Completo. Los precios están publicados y aplican con un plan mensual de al menos 6 meses."],
+  ["¿Cuánto tardan?", "El Básico queda en 7 días hábiles, el Negocio en 10 y el Completo en 15, desde que nos mandas tus fotos y textos."],
+  ["¿Cómo pago?", "50% al empezar y 50% al entregar. Si necesitas factura, se agrega el IVA."],
+  ["¿El dominio y el sitio son míos?", "Sí. El dominio se registra a tu nombre y, si decides irte, te entregamos tus archivos."],
+  ["¿Qué incluye el plan mensual?", "Mantener tu sitio en línea, seguro y respaldado. Según el plan, también cambios de precios, fotos o promociones y un reporte de visitas."],
+  ["¿Solo hacen páginas web?", "No. También ordenamos procedimientos y documentos, digitalizamos procesos y te acompañamos a migrar desde CONTPAQi."],
+  ["¿Atienden fuera de Guadalajara?", "Sí. Atendemos en persona en Guadalajara, Zapopan, Tlaquepaque, Tonalá y Mazatlán, y a distancia en todo México."],
+  ["¿Cómo empezamos?", "Escríbenos con el formulario de abajo o a operodocs@gmail.com. Agendamos 20 minutos para conocer tu negocio, sin costo."],
+];
 
 export const pasos = [
   { titulo: "Platicamos", texto: "20 minutos, en persona o por videollamada. Nos cuentas qué te quita tiempo." },
   { titulo: "Propuesta clara", texto: "Precio cerrado y tiempos por escrito. Sin letras chiquitas." },
-  { titulo: "Construimos", texto: "Te mostramos avances y ajustamos contigo. Tu sitio básico, listo en una semana." },
+  { titulo: "Construimos", texto: "Te mostramos avances y ajustamos contigo. Tu sitio básico, en 7 días hábiles." },
   { titulo: "Te acompañamos", texto: "Publicamos, cuidamos la seguridad y hacemos cambios cuando los necesites." },
 ];
 

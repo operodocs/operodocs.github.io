@@ -1,0 +1,21 @@
+---
+// Preguntas frecuentes con <details>: funciona sin JavaScript y con teclado.
+const { lista, titulo = "Preguntas frecuentes", id = "preguntas", fondo = "bg-white" } = Astro.props;
+---
+<section id={id} class:list={["px-5 py-20 sm:py-28", fondo]}>
+  <div class="mx-auto max-w-4xl">
+    <p class="etiqueta" data-revelar>Preguntas</p>
+    <h2 class="titular mt-4 text-3xl sm:text-5xl" data-revelar>{titulo}</h2>
+    <div class="mt-10 divide-y divide-linea border-y border-linea">
+      {lista.map(([p, r]) => (
+        <details class="group py-5" data-revelar>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold">
+            {p}
+            <span class="text-2xl font-light text-gris transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-3 max-w-3xl leading-relaxed text-grafito">{r}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
