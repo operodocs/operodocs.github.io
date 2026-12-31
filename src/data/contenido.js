@@ -5,6 +5,8 @@ export const contacto = {
   google: "https://share.google/KNdArV2Pgsc2guOEy",
   // Página de Facebook. Si está vacío, el botón no aparece.
   facebook: "https://www.facebook.com/OperoDocs",
+  // Perfil de Instagram. Si está vacío, el botón no aparece.
+  instagram: "https://www.instagram.com/operodocs/",
   zonas: ["Guadalajara", "Zapopan", "Tlaquepaque", "Tonalá", "Mazatlán"],
 };
 
