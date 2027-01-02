@@ -3,6 +3,7 @@
 Hecho con herramientas gratuitas con licencia MIT: Astro, Tailwind CSS, Motion y Lenis. Fuente Inter (OFL).
 
 - Textos, precios y contacto: `src/data/contenido.js`.
+- `public/amelie-flowers/`: muestra de página web para Amelie Flower's. No está enlazada desde el sitio y lleva `noindex`. Fotos de su Instagram; Lenis (MIT) y fuentes OFL incluidos en la carpeta.
 - Secciones: `src/components/`. Animaciones: `src/scripts/animaciones.js`.
 - Respeta "reducir movimiento" del celular o la computadora.
 
