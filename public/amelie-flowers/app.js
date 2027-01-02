@@ -7,6 +7,8 @@
   d.documentElement.classList.add('js');
   var lenis = !quieto && w.Lenis ? new w.Lenis({ lerp: 0.12, anchors: true }) : null;
   function irY(y) { if (lenis) lenis.scrollTo(y, { duration: 1.1 }); else w.scrollTo(0, y); }
+  /* para la sección de la lili: ir a un punto de la página en tantos segundos */
+  w.AF.ir = function (y, s) { if (lenis) lenis.scrollTo(y, { duration: s, easing: function (t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; } }); else w.scrollTo(0, y); };
 
   /* ---------- catalogo: en computadora avanza de lado con el scroll; en celular se desliza con el dedo ---------- */
   var catalogo = $('#flores'), fijo = $('#fijo'), tira = $('#tira'), hojas = $$('.hoja', tira), guia = $('#flor-avance'), corre = false, ancho = 0, ini = 0;
@@ -71,6 +73,7 @@
   var primero = new Date(); primero.setDate(primero.getDate() + 3);
   fecha.min = iso(primero); fecha.value = iso(primero);
   function larga(v) { var p = v.split('-'); return new Intl.DateTimeFormat('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(+p[0], p[1] - 1, +p[2])).replace(',', ''); }
+  w.AF.larga = larga; w.AF.iso = iso;
   function elegida() { return $('input[name=flor]:checked').value; }
   function cambiaFlor() {
     var id = elegida(), f = F[id], mini = $('.ficha input[value=' + id + '] + img');
@@ -92,8 +95,8 @@
   msj.addEventListener('input', escribe); firma.addEventListener('input', escribe); fecha.addEventListener('change', revisaFecha);
   forma.addEventListener('submit', function (e) {
     e.preventDefault(); if (!revisaFecha()) { fecha.focus(); return; }
-    var m = msj.value.trim(), s = firma.value.trim();
-    var t = "Hola, Amelie Flower's. Quiero pedir " + F[elegida()].p + ' para el ' + larga(fecha.value) + '.\n' + (m ? 'La carta que diga: "' + m + '"' : 'La carta la escribimos juntos.') + (s ? '\nFirma: ' + s : '') + '\n¿Me das precio y disponibilidad?';
+    var m = msj.value.trim(), s = firma.value.trim(), q = $('#para').value.trim();
+    var t = "Hola, Amelie Flower's. Quiero pedir " + F[elegida()].p + ' para el ' + larga(fecha.value) + '.\n' + (q ? 'Son para ' + q + '.\n' : '') + (m ? 'La carta que diga: "' + m + '"' : 'La carta la escribimos juntos.') + (s ? '\nFirma: ' + s : '') + '\n¿Me das precio y disponibilidad?';
     w.open('https://wa.me/' + w.AF.wa + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
   });
   cambiaFlor(); escribe(); revisaFecha(); medir();

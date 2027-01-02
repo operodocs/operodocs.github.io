@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tus flores todavía no abren | Amelie Flower's</title>
+<meta name="description" content="Asómate cada día a ver cómo van.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#35091F">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Amelie Flower's">
+<meta property="og:title" content="Tus flores todavía no abren">
+<meta property="og:description" content="Asómate cada día a ver cómo van.">
+<meta property="og:image" content="https://operodocs.github.io/amelie-flowers/lili/enlace.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una lili todavía cerrada">
+<link rel="icon" href="../img/logo-af.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estilo.css">
+<link rel="preload" href="three-lili.min.js" as="script">
+<style>
+html{background:#35091F}
+body{position:relative;min-height:100vh;min-height:100svh;background:none;color:var(--crema);transition:color .5s}
+body.dia{color:var(--tinta)}
+.cielo{position:fixed;inset:0;height:100vh;z-index:-1;background:#35091F;transition:background 1.2s}
+.cielo i{position:absolute;inset:0;background:var(--lima);clip-path:circle(0)}
+.flor{position:absolute;left:0;top:0;width:100%;height:100vh;overflow:hidden;pointer-events:none}
+.flor canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s}
+.flor.viva canvas{opacity:1}
+.flor img{display:none;position:absolute;right:5vw;bottom:-3vh;height:86vh;width:auto;max-width:none}
+.flor.fija img:first-child,.dia .flor.fija img{display:block}
+.dia .flor.fija img:first-child{display:none}
+.arriba{position:absolute;inset:0 0 auto;z-index:3;height:var(--barra);display:flex;align-items:center;padding:0 var(--orilla)}
+main{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:grid;align-content:center;padding:calc(var(--barra) + 10px) var(--orilla) 64px;pointer-events:none}
+main>*{width:min(100%,540px,46vw);pointer-events:auto}
+h1{font-size:clamp(2.9rem,min(5.6vw,11svh),5.6rem);line-height:1;overflow-wrap:break-word}
+h1.largo{font-size:clamp(2.5rem,min(4.3vw,9svh),4.3rem)}
+h1 .mano{display:inline-block;position:static;font-size:1.6em;line-height:.56;padding:.14em .1em .1em 0;color:var(--rosa)}
+.dia h1 .mano{color:var(--fucsia)}
+.dato{margin-top:18px;max-width:25em;font-size:clamp(1.125rem,1.4vw,1.3rem);line-height:1.45}
+.lili-dias{position:relative;top:auto;height:auto;margin-top:34px;padding:0;transition:none}
+.lili-dias span{display:grid;justify-items:center;gap:3px;min-width:44px;font:500 .9375rem/1.2 var(--texto);white-space:nowrap}
+.lili-dias span::before{content:"";width:13px;height:13px;margin:15px;border-radius:50%;background:currentColor}
+.lili-dias [aria-current]{font-weight:700}
+.lili-dias i{transition:left 1.4s cubic-bezier(.5,0,.2,1),rotate 1.4s cubic-bezier(.5,0,.2,1)}
+.lili-carta{width:min(100%,470px,46vw);margin-top:30px;rotate:-2.5deg;filter:drop-shadow(0 12px 18px rgb(71 16 43/.28))}
+.otra{margin-top:30px}
+body:not(.dia) .otra .boton{background:var(--crema);color:var(--tinta)}
+.previa{margin-top:16px;font-size:1rem;line-height:1.45}
+.pie-lili{position:absolute;z-index:3;left:var(--orilla);right:var(--orilla);bottom:18px;font-size:.875rem;opacity:.8;pointer-events:none}
+[hidden]{display:none!important}
+@media (max-width:560px),(max-width:820px) and (orientation:portrait){
+  main{align-content:end;padding-top:46vh;padding-top:46svh;padding-bottom:54px}
+  main>*,.lili-carta{width:min(100%,520px)}
+  h1{font-size:clamp(2.5rem,min(11.6vw,7.4svh),4.2rem)}
+  h1.largo{font-size:clamp(2.1rem,min(9.6vw,6.2svh),3.4rem)}
+  .dato{margin-top:12px;font-size:1.125rem}
+  .lili-dias{margin-top:22px}
+  .lili-carta{margin-top:22px}
+  .otra{margin-top:24px}
+  .otra .boton{width:100%}
+  .flor canvas{-webkit-mask-image:linear-gradient(#000 var(--m,104%),#0000 calc(var(--m,104%) + 11%));mask-image:linear-gradient(#000 var(--m,104%),#0000 calc(var(--m,104%) + 11%))}
+  .flor img{right:auto;left:50%;translate:-50% 0;bottom:auto;top:9vh;height:35vh}
+}
+@media (max-height:560px) and (orientation:landscape){
+  .lili-dias{display:block;margin-top:16px}
+  main{padding-bottom:46px}
+}
+</style>
+</head>
+<body>
+<div class="cielo" id="cielo" aria-hidden="true"><i></i></div>
+<div class="flor" id="flor" aria-hidden="true"><img src="lili-boton.webp" width="600" height="760" alt="" loading="lazy"><img src="lili-abierta.webp" width="626" height="760" alt="" loading="lazy"><canvas></canvas></div>
+<header class="arriba"><a class="marca" id="marca" href="../"><img src="../img/logo-af.svg" alt="" width="60" height="56"><span>Amelie Flower's</span></a></header>
+<main>
+  <h1 id="titulo">Tus flores <span class="mano">abren pronto</span></h1>
+  <p class="dato" id="dato">Asómate cada día a ver cómo van.</p>
+  <nav class="lili-dias" id="dias" aria-label="Los días que faltan" hidden><ol></ol></nav>
+  <p class="previa" id="previa" hidden>Así la va a ver. Toca los días para adelantarlos.</p>
+  <div class="lili-carta" id="carta" hidden><p class="oculto"></p><div class="papel" aria-hidden="true"><p></p><p class="firma"></p></div></div>
+  <p class="otra" id="otra" hidden><a class="boton" href="../#flores">Regalar flores también</a></p>
+</main>
+<footer class="pie-lili">Muestra de diseño hecha por Opero Docs</footer>
+<noscript><style>.flor.fija img:first-child,.flor img:first-child{display:block}</style></noscript>
+<script src="enlace.js"></script>
+<script>
+(function () {
+  'use strict';
+  const d = document, $ = s => d.querySelector(s), E = window.LiliEnlace, lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), May = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, celular = matchMedia('(max-width:560px),(max-width:820px) and (orientation:portrait)');
+  const codigo = location.hash.slice(1), P = E.lee(codigo), PREVIA = !!P && new URLSearchParams(location.search).has('previa');
+  const ABRE = [.03, .31, .6, 1], NOCHE = [53, 9, 31], VINO = [112, 22, 66];
+  const titulo = $('#titulo'), dato = $('#dato'), dias = $('#dias'), lista = $('#dias ol'), carta = $('#carta'), otra = $('#otra'), cielo = $('#cielo'), sol = $('#cielo i'), marco = $('#flor'), lienzo = $('#flor canvas');
+
+  /* ---------- cuántos días faltan ---------- */
+  const suma = (f, n) => new Date(f.getFullYear(), f.getMonth(), f.getDate() + n), semana = f => f.toLocaleDateString('es-MX', { weekday: 'long' });
+  const p = P ? P.fecha.split('-') : null, fin = P ? new Date(+p[0], p[1] - 1, +p[2]) : null, hoy = () => new Date(new Date().setHours(0, 0, 0, 0)), restan = () => Math.round((fin - hoy()) / 864e5);
+  const conNumero = f => semana(f) + (f - suma(hoy(), 6) > 0 ? ' ' + f.getDate() : '');
+
+  /* ---------- textos ---------- */
+  function di(frase, mano, abajo) {
+    const t = P && P.nombre ? P.nombre + ', ' + frase : May(frase), m = d.createElement('span'); m.className = 'mano'; m.textContent = mano;
+    titulo.textContent = t + ' '; titulo.classList.toggle('largo', t.length > 34); titulo.append(m); dato.textContent = abajo; d.title = t + ' ' + mano + " | Amelie Flower's";
+  }
+  function textos(f) {
+    if (f > 3) di('tus flores llegan', 'el ' + conNumero(fin), 'Mientras, esta lili te espera cerrada. Empieza a abrir el ' + conNumero(suma(fin, -2)) + '.');
+    else if (f === 3) di('tus flores llegan', 'en 3 días', 'Mientras, esta lili abre un poco cada día. Vuelve mañana.');
+    else if (f === 2) di('tus flores llegan', 'en 2 días', 'A tu lili ya se le asoma el color. Mañana abre más.');
+    else if (f === 1) di('tus flores llegan', 'mañana', 'A tu lili ya se le ven los pétalos por dentro.');
+    else if (f === 0) di('tus flores llegan', 'hoy', P.carta ? 'Tu lili ya abrió. Esto te escribieron:' : 'Tu lili ya abrió.');
+    else di('tu lili se queda', 'abierta', P.carta ? 'Puedes volver a leer tu carta cuando quieras.' : 'Vuelve a verla cuando quieras.');
+  }
+
+  /* ---------- la flor ---------- */
+  let L = null, falla = false, va = 0, de = 0, meta = 0, t0 = 0, dura = 0, turno = 0, medidas = '', nitidez = Math.min(2, devicePixelRatio || 1), lento = 0, antes = 0, cuadro = null;
+  const suave = k => k * k * (3 - 2 * k);
+  function encuadra() {
+    const an = marco.clientWidth, al = marco.clientHeight, a = an / al; if (!L) return;
+    const m = an + 'x' + al + '@' + nitidez; if (m !== medidas) { medidas = m; L.medida(an, al, nitidez); }
+    if (celular.matches) {
+      /* la flor cabe entre la marca y el texto; cerrada se ve más cerca que abierta */
+      const arriba = $('.arriba').offsetHeight + 4, abajo = titulo.getBoundingClientRect().top + scrollY - 12, hueco = Math.max(120, abajo - arriba), k = suave(lim((va - .45) / .55));
+      const cer = Math.max(1.62 * al / hueco, 1.62 / a), abi = Math.max(1.5 * al / hueco, 2.34 / a), v = cer + (abi - cer) * k, alta = 1.62 + (1.5 - 1.62) * k, cima = .86 + .15 * suave(lim(va / .6));
+      cuadro = [.16, v / .4617, 0, cima + v * ((arriba + Math.max(0, hueco - alta * al / v) / 2) / al - .5)];
+      lienzo.style.setProperty('--m', Math.max(20, abajo / al * 100 - 11) + '%'); sol.style.setProperty('--fx', '50%'); sol.style.setProperty('--fy', (arriba + hueco * .42) / al * 100 + '%');
+    } else {
+      const v = Math.max(4.9, 7.45 / a), cx = -.16 - .36 * a; cuadro = [.2, v, cx, .065]; sol.style.setProperty('--fx', 50 - 100 * cx / (.4617 * v * a) + '%'); sol.style.setProperty('--fy', '44%');
+    }
+  }
+  function luz() {
+    const s = lim((va - .74) / .24), n = lim(va / .74); sol.style.clipPath = `circle(${s * s * 150}vmax at var(--fx,64%) var(--fy,44%))`;
+    cielo.style.background = 'rgb(' + NOCHE.map((x, i) => Math.round(x + (VINO[i] - x) * n)).join(' ') + ')'; d.body.classList.toggle('dia', s > .5);
+    d.documentElement.style.background = s > .98 ? '#CBDD4F' : '#35091F'; $('meta[name=theme-color]').content = s > .5 ? '#CBDD4F' : '#35091F';
+  }
+  function pinta(t) {
+    turno = 0; if (!L && !falla) return; /* la apertura espera a que la flor esté lista */
+    if (dura) { const k = lim((t - t0) / dura); va = de + (meta - de) * suave(k); if (k === 1) { dura = 0; if (meta === 1) carta.classList.add('escrita'); } luz(); }
+    if (!L) return; if (celular.matches) encuadra();
+    L.abrir(va); L.planta.rotation.z = quieto ? 0 : .014 * Math.sin(t / 1300) + .006 * Math.sin(t / 520); L.planta.rotation.x = quieto ? 0 : .008 * Math.sin(t / 1700 + 1); L.mira(0, ...cuadro); L.pinta();
+    const ms = t - antes; antes = t; if (ms < 200) lento = ms > 34 ? lento + 1 : Math.max(0, lento - 1); if (lento > 20 && nitidez > 1.25) { lento = 0; nitidez = 1.25; encuadra(); }
+    if (dura || (!quieto && !d.hidden)) pide();
+  }
+  function pide() { if (!turno) turno = requestAnimationFrame(pinta); }
+  function abre(o, ms) { carta.classList.remove('escrita'); de = va; meta = o; if (quieto || falla || !ms) { va = de = o; dura = 0; luz(); if (o === 1) carta.classList.add('escrita'); } else { t0 = performance.now(); dura = ms; } pide(); }
+
+  /* ---------- un día ---------- */
+  function dia(f, entrada) {
+    const i = lim(3 - f, 0, 3); textos(f);
+    lista.querySelectorAll('[data-i]').forEach(e => {
+      const k = +e.dataset.i, x = suma(fin, k - 3); if (k === i) e.setAttribute('aria-current', 'date'); else e.removeAttribute('aria-current');
+      e.textContent = k === i && !PREVIA ? 'Hoy' : May(semana(x).slice(0, 3)) + (f > 3 ? ' ' + x.getDate() : '');
+    });
+    $('#dias i').style.left = `calc(22px + (100% - 44px) * ${i / 3})`; $('#dias i').style.rotate = i * 240 + 'deg';
+    carta.hidden = f > 0 || !(P.carta || P.firma); otra.hidden = f > 0; dias.hidden = f < 0 || (!f && !PREVIA);
+    /* cada visita empieza como quedó ayer y termina como va hoy */
+    if (entrada) { va = f < 0 ? 1 : i ? ABRE[i - 1] : 0; luz(); } encuadra(); abre(ABRE[i], f < 0 ? 0 : entrada ? 2800 : 1900);
+  }
+
+  if (P) {
+    lista.innerHTML = [0, 1, 2, 3].map(i => PREVIA ? `<li><button type="button" data-i="${i}"></button></li>` : `<li><span data-i="${i}"></span></li>`).join('') + '<i></i>';
+    const letras = (el, t, k) => { [...t].forEach((c, i) => { const s = d.createElement('span'); s.textContent = c; s.style.transitionDelay = (k + i) * 26 + 'ms'; el.append(s); }); return k + [...t].length; };
+    letras($('.papel .firma'), P.firma, letras($('.papel p'), P.carta, 0)); $('.papel p').hidden = !P.carta; $('.papel .firma').hidden = !P.firma; $('.papel').classList.toggle('largo', P.carta.length > 88); $('#carta .oculto').textContent = P.carta + ' ' + P.firma;
+    if (PREVIA) { $('#previa').hidden = false; $('#marca').href = '../#su-lili'; lista.addEventListener('click', e => { const b = e.target.closest('button'); if (b) dia(3 - b.dataset.i); }); }
+    let ahora = PREVIA ? 3 : restan(); dia(ahora, true);
+    if (!PREVIA) d.addEventListener('visibilitychange', () => { if (!d.hidden && restan() !== ahora) dia(ahora = restan()); });
+  } else if (codigo) di('este enlace llegó', 'incompleto', 'Pídele a quien te lo mandó que te lo pase otra vez.');
+  else di('cada pedido trae', 'su lili', 'Abre un poco cada día mientras preparamos las flores.');
+  if (!P) { otra.hidden = false; $('#otra a').textContent = 'Ver las flores'; va = de = meta = .03; }
+
+  d.addEventListener('visibilitychange', () => { if (!d.hidden) pide(); }); addEventListener('resize', () => { encuadra(); pide(); }); addEventListener('hashchange', () => location.reload());
+  const carga = u => new Promise((ok, mal) => { const s = d.createElement('script'); s.src = u; s.onload = ok; s.onerror = mal; d.head.append(s); });
+  carga('three-lili.min.js').then(() => carga('lili.js')).then(() => {
+    L = window.Lili(lienzo, { nombre: P ? P.nombre : '' }); if (d.fonts) d.fonts.ready.then(() => { encuadra(); pide(); }); encuadra();
+    t0 = performance.now() + 250; marco.classList.add('viva'); pide();
+  }).catch(() => { L = null; falla = true; marco.classList.add('fija'); abre(meta, 0); });
+})();
+</script>
+</body>
+</html>
