@@ -23,7 +23,7 @@
 <a class="salto" href="#flores">Ir a las flores</a>
 <header class="barra" id="barra">
   <a class="marca" href="#inicio" aria-label="Amelie Flower's, inicio"><img src="img/logo-af.svg" alt="" width="60" height="56"><span>Amelie Flower's</span></a>
-  <nav aria-label="Principal"><a href="#flores">Flores</a><a href="#pedido">Tu carta</a><a href="#historia">Historia</a><a href="#cuidados">Cuidados</a></nav>
+  <nav aria-label="Principal"><a href="#flores">Flores</a><a href="#pedido">Tu carta</a><a href="#lili">La lili</a><a href="#historia">Historia</a><a href="#cuidados">Cuidados</a></nav>
   <a class="boton chico" href="https://wa.me/523313610976?text=Hola%2C%20Amelie%20Flower%27s.%20Quiero%20pedir%20un%20ramo.%20%C2%BFMe%20ayudas%3F" target="_blank" rel="noopener"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Pedir<i> por WhatsApp</i></span></a>
 </header>
 
@@ -83,6 +83,7 @@
     <h2>Tu carta, <span class="mano">a mano</span></h2>
     <p class="entrada">Elige las flores y escribe el mensaje. Así se va a ver tu tarjeta.</p>
     <fieldset class="campo"><legend>¿Qué flores?</legend><div class="fichas"><label class="ficha"><input type="radio" name="flor" value="gerberas"><img src="img/mini-gerberas.webp" alt="" width="64" height="64"><span>Gerberas</span></label><label class="ficha"><input type="radio" name="flor" value="girasoles"><img src="img/mini-girasoles.webp" alt="" width="64" height="64"><span>Flores amarillas</span></label><label class="ficha"><input type="radio" name="flor" value="tulipanes" checked><img src="img/mini-tulipanes.webp" alt="" width="64" height="64"><span>Tulipanes</span></label><label class="ficha"><input type="radio" name="flor" value="lilis"><img src="img/mini-lilis.webp" alt="" width="64" height="64"><span>Lilis</span></label><label class="ficha"><input type="radio" name="flor" value="orquidea"><img src="img/mini-orquidea.webp" alt="" width="64" height="64"><span>Orquídea</span></label><label class="ficha"><input type="radio" name="flor" value="rosas"><img src="img/mini-rosas.webp" alt="" width="64" height="64"><span>Rosas</span></label><label class="ficha"><input type="radio" name="flor" value="pastel"><img src="img/mini-pastel.webp" alt="" width="64" height="64"><span>Ramo pastel</span></label></div></fieldset>
+    <div class="campo"><label for="para">¿Para quién son?</label><input id="para" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Su nombre" aria-describedby="para-nota"><small id="para-nota">Con ese nombre sale su lili, aquí abajo.</small></div>
     <div class="campo"><label for="mensaje">¿Qué dice la carta?</label><textarea id="mensaje" rows="3" maxlength="150" placeholder="Feliz cumpleaños, mamá. Gracias por todo. Te quiero mucho."></textarea><small id="cuenta">Hasta 150 letras</small></div>
     <div class="par">
       <div class="campo"><label for="firma">¿Quién firma?</label><input id="firma" type="text" maxlength="30" autocomplete="off" placeholder="Tu nombre"></div>
@@ -91,10 +92,50 @@
     <p class="aviso" id="aviso">Necesitamos 3 días para tener tus flores listas.</p>
     <button class="boton" type="submit"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Enviar pedido por WhatsApp</button>
     <p class="nota">Se abre WhatsApp con tu pedido ya escrito y tú lo envías. Esta página no guarda tus datos.</p>
+    <p class="sigue" id="sigue" role="status" hidden>Cuando te confirmemos el pedido, mándale su lili mientras llega el día. <a href="#su-lili">Ver su lili</a></p>
   </form>
   <div class="escena" id="escena" aria-hidden="true">
     <img id="escena-ramo" src="img/tulipanes.webp" width="1463" height="1613" alt="" loading="lazy">
     <figure class="carta" id="carta"><div class="papel"><p id="carta-texto">Feliz cumpleaños, mamá. Gracias por todo. Te quiero mucho.</p><p class="firma" id="carta-firma">Tu nombre</p></div><img class="sello" src="img/logo-af.svg" alt="" width="60" height="56"></figure>
+  </div>
+</section>
+
+<section class="lili" id="lili" aria-labelledby="lili-titulo">
+  <div class="lili-cielo" id="lili-cielo" aria-hidden="true"><i class="lili-sol"></i><img src="lili/lili-boton.webp" width="600" height="760" alt="" loading="lazy"><img src="lili/lili-abierta.webp" width="626" height="760" alt="" loading="lazy"><canvas></canvas></div>
+  <nav class="lili-dias fuera" id="lili-dias" aria-label="Los tres días" data-d="0"><ol></ol></nav>
+
+  <div class="lili-paso lili-inicio">
+    <h2 id="lili-titulo">Tres días para <span class="mano">abrir</span></h2>
+    <p>Preparamos tus flores en tres días. Mientras, quien las recibe tiene una lili que abre un poco cada día.</p>
+    <div><button class="boton" type="button" id="lili-pasar">Ver pasar los días</button></div>
+  </div>
+  <div class="lili-paso lili-dia" data-abre=".03"><div class="lili-ficha">
+    <h3><span data-dia="0">Hoy</span> haces tu pedido</h3>
+    <p class="lili-globo"><span class="lili-quien">Mamá</span>, te mandé unas flores, pero todavía no abren. Asómate cada día a ver cómo van.</p>
+    <p>Le mandas su enlace por WhatsApp. Al abrirlo encuentra su lili, todavía cerrada.</p>
+  </div></div>
+  <div class="lili-paso lili-dia" data-abre=".31"><div class="lili-ficha">
+    <h3><span data-dia="1">El segundo día</span> se asoma el color</h3>
+    <p>Vuelve a entrar al mismo enlace y su lili ya cambió.</p>
+  </div></div>
+  <div class="lili-paso lili-dia" data-abre=".6"><div class="lili-ficha">
+    <h3><span data-dia="2">El tercer día</span>, casi</h3>
+    <p>Se le ven los pétalos por dentro. Falta un día para que lleguen las flores de verdad.</p>
+  </div></div>
+  <div class="lili-paso lili-llega" data-abre="1">
+    <h3><span data-dia="3">El día de la entrega</span> <span class="mano">abre</span></h3>
+    <p>Llegan sus flores, la lili termina de abrir y aparece tu carta.</p>
+    <div class="lili-carta" id="lili-carta"><p class="oculto"></p><div class="papel" aria-hidden="true"><p></p><p class="firma"></p></div></div>
+  </div>
+  <div class="lili-paso lili-suya" id="su-lili" data-abre="1">
+    <h3>Cada nombre da una lili <span class="mano">distinta</span></h3>
+    <div class="lili-ficha">
+      <div class="campo"><label for="lili-nombre">¿Para quién son las flores?</label><input id="lili-nombre" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Su nombre"></div>
+      <div class="lili-ejemplos" id="lili-ejemplos" role="group" aria-label="Ejemplos"></div>
+      <p class="lili-cual" id="lili-cual" aria-live="polite"></p>
+      <div class="lili-botones"><a class="boton chico" id="lili-manda" href="#su-lili" target="_blank" rel="noopener"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Mandársela</a><a class="boton chico hueco" id="lili-ver" href="lili/" target="_blank" rel="noopener">Ver cómo le llega</a><button class="liga" type="button" id="lili-copia">Copiar enlace</button></div>
+      <p class="nota">Mándala cuando te confirmemos el pedido.</p>
+    </div>
   </div>
 </section>
 
@@ -147,8 +188,10 @@
   <p>Propuesta de diseño hecha por <a href="https://operodocs.github.io" target="_blank" rel="noopener">Opero Docs</a>. Fotos de Amelie Flower's.</p>
 </footer>
 <a class="boton flotante" id="flotante" href="https://wa.me/523313610976?text=Hola%2C%20Amelie%20Flower%27s.%20Quiero%20pedir%20un%20ramo.%20%C2%BFMe%20ayudas%3F" target="_blank" rel="noopener"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Pedir por WhatsApp</a>
-<script>window.AF={wa:"523313610976",flores:{gerberas:{c:"#FFDCE6",p:"un ramo de gerberas",n:"Gerberas",w:1177,h:1400,a:"Ramo de gerberas y rosas color rosa envuelto en papel translúcido con moño fucsia"},girasoles:{c:"#F7B3C9",p:"un ramo de flores amarillas con girasoles",n:"Flores amarillas",w:1038,h:1500,a:"Dos ramos de girasoles y flores amarillas en papel naranja y blanco"},tulipanes:{c:"#B5255F",p:"un ramo de tulipanes",n:"Tulipanes",w:1463,h:1613,a:"Ramo de tulipanes rosas con rosas pequeñas envuelto en papel rosa estampado"},lilis:{c:"#CBDD4F",p:"un ramo de lilis con lisianthus",n:"Lilis",w:1285,h:1500,a:"Ramo de lilis rosas con lisianthus blancos en papel blanco estampado"},orquidea:{c:"#DDCDF2",p:"una orquídea en maceta",n:"Orquídea",w:899,h:1500,a:"Orquídea blanca con manchas moradas en maceta, con moño y tarjeta"},rosas:{c:"#FFC9D8",p:"el ramo de 25 rosas con brillo",n:"Rosas",w:1323,h:1482,a:"Ramo grande de rosas rojas con piedritas de colores en el centro de cada flor"},pastel:{c:"#FFEFA8",p:"el ramo en forma de pastel",n:"Ramo pastel",w:1338,h:1200,a:"Ramo en forma de pastel de corazón rodeado de rosas, con velas y moños"}}}</script>
+<script>window.AF={wa:"523313610976",lili:new URL("lili/",location.href).href,flores:{gerberas:{c:"#FFDCE6",p:"un ramo de gerberas",n:"Gerberas",w:1177,h:1400,a:"Ramo de gerberas y rosas color rosa envuelto en papel translúcido con moño fucsia"},girasoles:{c:"#F7B3C9",p:"un ramo de flores amarillas con girasoles",n:"Flores amarillas",w:1038,h:1500,a:"Dos ramos de girasoles y flores amarillas en papel naranja y blanco"},tulipanes:{c:"#B5255F",p:"un ramo de tulipanes",n:"Tulipanes",w:1463,h:1613,a:"Ramo de tulipanes rosas con rosas pequeñas envuelto en papel rosa estampado"},lilis:{c:"#CBDD4F",p:"un ramo de lilis con lisianthus",n:"Lilis",w:1285,h:1500,a:"Ramo de lilis rosas con lisianthus blancos en papel blanco estampado"},orquidea:{c:"#DDCDF2",p:"una orquídea en maceta",n:"Orquídea",w:899,h:1500,a:"Orquídea blanca con manchas moradas en maceta, con moño y tarjeta"},rosas:{c:"#FFC9D8",p:"el ramo de 25 rosas con brillo",n:"Rosas",w:1323,h:1482,a:"Ramo grande de rosas rojas con piedritas de colores en el centro de cada flor"},pastel:{c:"#FFEFA8",p:"el ramo en forma de pastel",n:"Ramo pastel",w:1338,h:1200,a:"Ramo en forma de pastel de corazón rodeado de rosas, con velas y moños"}}}</script>
 <script src="vendor/lenis.min.js"></script>
 <script src="app.js"></script>
+<script src="lili/enlace.js"></script>
+<script src="lili/dias.js"></script>
 </body>
 </html>
